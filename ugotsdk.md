@@ -4,9 +4,12 @@ Welcome to the UGOT wiki!
 
 # [pip install ugot](https://pypi.org/project/ugot/)
 
+
+
 ![pre install](https://github.com/nmww/UGOT/assets/6917516/1bdb60ea-3fa6-4280-ab25-dfcafbec8c7f)
 
 
+## [ugot  依赖文件安装脚本](https://github.com/nmww/UGOT/wiki/ugotsdk-%E4%BE%9D%E8%B5%96%E5%BA%93%E6%96%87%E4%BB%B6%E5%AE%89%E8%A3%85)
 
 
 
