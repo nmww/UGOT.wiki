@@ -1,3 +1,38 @@
+
+## 蓝牙程序烧录 ssh连接烧录脚本
+
+```bash
+# config usb port as ether
+##########
+#  login as root
+#  ssh root@ugotip
+#  password: ubt
+#  
+#  copy command 
+#  ./capp.sh name.py
+#
+##########
+echo "----------begin-----------"
+echo "${1}"
+
+if [ -f "${1}" ]; then
+    # Copy the file to the specified path
+    echo "${1}"
+    cp "${1}" "/userdata/ucode/python/script"
+    # Append the file name to the etc/ucode_python_conf file
+    echo "${1}" >> "/userdata/ucode/python/etc/ucode_python.conf"
+    echo "File ${1} has been copied and appended to the etc/ucode_python.conf file."
+else
+    echo "File ${1} not already exists."
+    
+fi
+echo "Process completed. Press Enter to close."
+echo "----------end-----------"
+read
+```
+
+
+
 ## balance.py
 
 ```
