@@ -32,6 +32,51 @@ read
 ```
 
 
+# 蓝牙遥控器，python  方向键， XB上下变形 
+```py
+from ugot import ugot
+import time
+got = ugot.UGOT()
+got.initialize('192.168.137.177')
+chassis = 0
+while True:
+    blist = got.get_joypad_pressing_buttons()
+
+    if len(blist) > 0:
+        if "U" in blist:
+            got.transform_move_speed(0, 40)
+        if "D" in blist:
+            got.transform_move_speed(1, 40)
+        if "L" in blist:
+            got.transform_turn_speed(2, 40)
+        if "R" in blist:
+            got.transform_turn_speed(3, 40)
+        # transform_set_chassis_height(height: float)
+        if "X" in blist:
+            chassis += 1
+            if(chassis<7 and chassis>2):
+                got.transform_set_chassis_height(chassis)
+            else:
+                chassis = 7
+        if "B" in blist:
+            chassis -= 1
+            if (chassis < 7 and chassis > 2):
+                got.transform_set_chassis_height(chassis)
+            else:
+                chassis = 2
+        print (blist)
+    else:
+        got.transform_stop()
+
+
+
+got.transform_stop()
+```
+
+
+
+
+
 
 ## balance.py
 
