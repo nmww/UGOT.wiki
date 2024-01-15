@@ -38,10 +38,31 @@ from ugot import ugot
 import time
 got = ugot.UGOT()
 got.initialize('192.168.137.177')
+
 chassis = 0
 while True:
-    blist = got.get_joypad_pressing_buttons()
+    r = got.read_distance_data(21)
+    got.screen_print_text_newline(f"{r} cm", 2)
+    if (r > 30):
+        # got.transform_move_speed(0, 30)
+        got.screen_print_text_newline(255, 2)
+        got.show_light_rgb_effect(0, 0, 255, 3)
+        time.sleep(0.11)
+        got.turn_off_lights()
 
+    elif (r < 30 and r >= 10):
+        # got.transform_move_speed(0, 10)
+        # got.transform_turn_speed_times(3, 20, 90, 2)
+        got.show_light_rgb_effect(255, 0, 0, 3)
+        time.sleep(0.02)
+        got.show_light_rgb_effect(0, 0, 255, 3)
+        time.sleep(0.01)
+        got.turn_off_lights()
+    else:
+        break
+
+    blist = got.get_joypad_pressing_buttons()
+    # X: 按钮X, Y: 按钮Y, A: 按钮A, B: 按钮B
     if len(blist) > 0:
         if "U" in blist:
             got.transform_move_speed(0, 40)
@@ -54,23 +75,23 @@ while True:
         # transform_set_chassis_height(height: float)
         if "X" in blist:
             chassis += 1
-            if(chassis<7 and chassis>2):
+            if (chassis <= 7 and chassis > 2):
                 got.transform_set_chassis_height(chassis)
             else:
                 chassis = 7
         if "B" in blist:
             chassis -= 1
-            if (chassis < 7 and chassis > 2):
+            if (chassis < 7 and chassis >= 2):
                 got.transform_set_chassis_height(chassis)
             else:
                 chassis = 2
-        print (blist)
+        print(blist)
+        print(chassis)
     else:
         got.transform_stop()
 
-
-
 got.transform_stop()
+
 ```
 
 
